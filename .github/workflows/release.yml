@@ -30,6 +30,7 @@ jobs:
           helm package .
           mkdir -p charts
           mv ./*.tgz charts/
+          mv ./index.html charts/
 
       - name: Update Helm repo index
         run: |
