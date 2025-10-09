@@ -1,4 +1,4 @@
-name: 🚀 Build & Publish Helm Chart + Docker Image
+name: 🚀 Build & Publish Helm Chart
 
 on:
   push:
@@ -8,10 +8,8 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
-
     permissions:
       contents: write
-      packages: write
 
     steps:
       - name: Checkout code
@@ -20,30 +18,12 @@ jobs:
       - name: Set up Helm
         uses: azure/setup-helm@v4
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Extract version from Chart.yaml
+      - name: Extract chart version
         id: chart
         run: |
           VERSION=$(grep '^version:' Chart.yaml | awk '{print $2}')
           echo "version=$VERSION" >> $GITHUB_OUTPUT
-          echo "Detected chart version: $VERSION"
-
-      - name: Build and push Docker image
-        run: |
-          IMAGE=ghcr.io/${{ github.repository }}/app:${{ steps.chart.outputs.version }}
-          docker build -t $IMAGE .
-          docker push $IMAGE
-          echo "image.repository: ghcr.io/${{ github.repository }}/app" >> values.yaml
-          echo "image.tag: ${{ steps.chart.outputs.version }}" >> values.yaml
+          echo "📦 Chart version detected: $VERSION"
 
       - name: Package Helm chart
         run: |
@@ -55,7 +35,7 @@ jobs:
         run: |
           helm repo index charts --url https://${{ github.repository_owner }}.github.io/helm-demo-chart/
 
-      - name: Publish to gh-pages
+      - name: Publish to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
