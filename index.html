@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helm Demo Chart Repository</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #131515;
+      color: #FFFFD3;
+    }
+    header {
+      background-color: #30312B;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+    }
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .intro {
+      text-align: center;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+    .charts-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .chart-card {
+      background-color: #30312B;
+      border-radius: 12px;
+      padding: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .chart-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.7);
+    }
+    .chart-card h2 {
+      margin-top: 0;
+      color: #FFFFD3;
+    }
+    .chart-card p {
+      margin: 8px 0;
+    }
+    .chart-card a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background-color: #FFFFD388;
+      color: #131515;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .chart-card a:hover {
+      background-color: #FFFFD3;
+    }
+    footer {
+      text-align: center;
+      margin: 60px 0 20px;
+      color: #424242;
+    }
+    pre {
+      background-color: #424242;
+      padding: 10px;
+      border-radius: 6px;
+      overflow-x: auto;
+      color: #FFFFD3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Helm Demo Chart Repository</h1>
+  </header>
+  <main>
+    <div class="intro">
+      <p>Bem-vindo ao repositório público de charts Helm. Aqui você encontra charts prontos para usar em seus clusters Kubernetes.</p>
+      <p>Para adicionar este repositório ao seu Helm, execute:</p>
+      <pre>helm repo add helm-demo https://csantos31.github.io/helm-demo-chart/</pre>
+    </div>
+
+    <div class="charts-container">
+      <div class="chart-card">
+        <h2>demo-chart</h2>
+        <p><strong>Chart Version:</strong> 0.1.1</p>
+        <p><strong>App Version:</strong> 1.16.0</p>
+        <a href="https://csantos31.github.io/helm-demo-chart/demo-chart-0.1.1.tgz">Baixar Chart</a>
+      </div>
+      <!-- Adicione mais charts abaixo duplicando o bloco .chart-card -->
+    </div>
+  </main>
+  <footer>
+    © 2025 Cyntia Santos
+  </footer>
+</body>
+</html>

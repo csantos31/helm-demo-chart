@@ -1,0 +1,24 @@
+apiVersion: v1
+entries:
+  demo-chart:
+  - apiVersion: v2
+    appVersion: 1.16.0
+    created: "2025-10-10T13:40:18.492007763Z"
+    description: A Helm chart for Kubernetes
+    digest: be00365be31596238ca1272ac53e4d13962f8d5f65fbc0f1d484bafc95b12a13
+    name: demo-chart
+    type: application
+    urls:
+    - https://csantos31.github.io/helm-demo-chart/demo-chart-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
+    appVersion: 1.16.0
+    created: "2025-10-10T13:40:18.490926619Z"
+    description: A Helm chart for Kubernetes
+    digest: ddceb364c75a4d4411b77b395c94864051d0b567b66c0836c689609c0fd34ed6
+    name: demo-chart
+    type: application
+    urls:
+    - https://csantos31.github.io/helm-demo-chart/demo-chart-0.1.0.tgz
+    version: 0.1.0
+generated: "2025-10-10T13:40:18.490269949Z"
